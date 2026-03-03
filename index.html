@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>节约粮食 光盘行动 - 寒假实践活动</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2E7D32',
+                        secondary: '#8D6E63',
+                        accent: '#FF8F00',
+                        light: '#F5F5F5',
+                        dark: '#263238'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+            }
+        }
+    </style>
+</head>
+<body class="bg-light font-sans text-dark">
+    <!-- 导航栏 -->
+    <nav class="bg-primary text-white shadow-md fixed w-full z-50 top-0">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-cutlery text-2xl"></i>
+                <h1 class="text-xl font-bold">光盘行动实践站</h1>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#knowledge" class="hover:text-accent transition-colors">粮食知识</a>
+                <a href="#survey" class="hover:text-accent transition-colors">数据调研</a>
+                <a href="#quiz" class="hover:text-accent transition-colors">知识问答</a>
+                <a href="#tips" class="hover:text-accent transition-colors">节约技巧</a>
+                <a href="#album" class="hover:text-accent transition-colors">光盘相册</a>
+            </div>
+            <button class="md:hidden text-xl" id="menuBtn">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobileMenu" class="hidden md:hidden bg-primary/95 w-full">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#knowledge" class="py-2 hover:text-accent transition-colors">粮食知识</a>
+                <a href="#survey" class="py-2 hover:text-accent transition-colors">数据调研</a>
+                <a href="#quiz" class="py-2 hover:text-accent transition-colors">知识问答</a>
+                <a href="#tips" class="py-2 hover:text-accent transition-colors">节约技巧</a>
+                <a href="#album" class="py-2 hover:text-accent transition-colors">光盘相册</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 头部横幅 -->
+    <header class="pt-20 pb-10 bg-gradient-to-r from-primary/90 to-primary text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-4 text-shadow">
+                珍惜粮食 拒绝浪费
+            </h1>
+            <p class="text-[clamp(1rem,2vw,1.25rem)] max-w-3xl mx-auto mb-8">
+                一粥一饭，当思来处不易；半丝半缕，恒念物力维艰。
+                让我们共同践行光盘行动，守护粮食安全。
+            </p>
+            <a href="#quiz" class="bg-accent hover:bg-accent/90 text-white font-medium py-3 px-8 rounded-full transition-all inline-flex items-center">
+                <i class="fa fa-check-circle mr-2"></i> 开始知识问答
+            </a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12">
+        <!-- 粮食知识板块 -->
+        <section id="knowledge" class="mb-16">
+            <div class="text-center mb-10">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-4">粮食知识知多少</h2>
+                <div class="w-20 h-1 bg-accent mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- 生产流程卡片 -->
+                <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fa fa-tractor"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">生产流程</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li><i class="fa fa-check text-accent mr-2"></i> 育种育苗：精选优质种子，科学培育</li>
+                        <li><i class="fa fa-check text-accent mr-2"></i> 田间管理：耕地、播种、灌溉、施肥</li>
+                        <li><i class="fa fa-check text-accent mr-2"></i> 收割脱粒：机械化收割，颗粒归仓</li>
+                        <li><i class="fa fa-check text-accent mr-2"></i> 仓储加工：烘干、储存、加工成成品粮</li>
+                        <li><i class="fa fa-check text-accent mr-2"></i> 物流配送：从粮仓到市场再到餐桌</li>
+                    </ul>
+                </div>
+
+                <!-- 粮食安全卡片 -->
+                <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fa fa-shield"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">粮食安全</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li><i class="fa fa-check text-accent mr-2"></i> 我国耕地面积约18.65亿亩</li>
+                        <li><i class="fa fa-check text-accent mr-2"></i> 粮食总产量连续8年超1.3万亿斤</li>
+                        <li><i class="fa fa-check text-accent mr-2"></i> 人均粮食占有量超470公斤</li>
+                        <li><i class="fa fa-check text-accent mr-2"></i> 仍需警惕：人口增长、耕地减少</li>
+                        <li><i class="fa fa-check text-accent mr-2"></i> 节约粮食是保障安全的重要环节</li>
+                    </ul>
+                </div>
+
+                <!-- 浪费现象卡片 -->
+                <div class="bg-white rounded-lg shadow-lg p-6 card-hover">
+                    <div class="text-primary text-4xl mb-4">
+                        <i class="fa fa-trash"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">浪费现象</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li><i class="fa fa-check text-accent mr-2"></i> 我国每年浪费粮食约3500万吨</li>
+                        <li><i class="fa fa-check text-accent mr-2"></i> 城市餐饮浪费率达11.7%</li>
+                        <li><i class="fa fa-check text-accent mr-2"></i> 家庭剩饭剩菜浪费占比约60%</li>
+                        <li><i class="fa fa-check text-accent mr-2"></i> 每人每天平均浪费约115克粮食</li>
+                        <li><i class="fa fa-check text-accent mr-2"></i> 浪费的粮食可养活2亿人/年</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 数据调研板块 -->
+        <section id="survey" class="mb-16 bg-white rounded-lg shadow-lg p-8">
+            <div class="text-center mb-10">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-4">家庭浪费数据调研</h2>
+                <div class="w-20 h-1 bg-accent mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- 数据图表 -->
+                <div class="bg-light p-6 rounded-lg">
+                    <h3 class="text-lg font-bold mb-4">家庭粮食浪费统计</h3>
+                    <canvas id="wasteChart" height="300"></canvas>
+                </div>
+
+                <!-- 数据录入表单 -->
+                <div class="bg-light p-6 rounded-lg">
+                    <h3 class="text-lg font-bold mb-4">记录家庭浪费情况</h3>
+                    <form id="wasteForm" class="space-y-4">
+                        <div>
+                            <label class="block font-medium mb-1" for="date">日期</label>
+                            <input type="date" id="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50">
+                        </div>
+                        <div>
+                            <label class="block font-medium mb-1" for="mealType">餐次</label>
+                            <select id="mealType" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50">
+                                <option value="早餐">早餐</option>
+                                <option value="午餐">午餐</option>
+                                <option value="晚餐">晚餐</option>
+                                <option value="加餐">加餐</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-medium mb-1" for="wasteAmount">浪费量(克)</label>
+                            <input type="number" id="wasteAmount" min="0" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50">
+                        </div>
+                        <div>
+                            <label class="block font-medium mb-1" for="wasteReason">浪费原因</label>
+                            <select id="wasteReason" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50">
+                                <option value="点餐过多">点餐过多</option>
+                                <option value="口味不合">口味不合</option>
+                                <option value="烹饪过量">烹饪过量</option>
+                                <option value="存放不当">存放不当</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-medium mb-1" for="notes">备注</label>
+                            <textarea id="notes" rows="2" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-2 px-4 rounded-lg transition-colors">
+                            <i class="fa fa-save mr-2"></i> 保存记录
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 浪费原因分析 -->
+            <div class="mt-8 bg-white p-6 rounded-lg shadow">
+                <h3 class="text-lg font-bold mb-4">浪费原因分析</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-medium text-primary mb-2">主要原因</h4>
+                        <ul class="space-y-2">
+                            <li><span class="font-bold">点餐/烹饪过量：</span> 占比约45%，缺乏计划性，担心不够吃</li>
+                            <li><span class="font-bold">口味不合：</span> 占比约25%，个人口味差异，食材搭配不当</li>
+                            <li><span class="font-bold">存放不当：</span> 占比约15%，储存条件差，保质期管理不善</li>
+                            <li><span class="font-bold">其他原因：</span> 占比约15%，外出就餐、剩菜处理不当等</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-primary mb-2">改进建议</h4>
+                        <ul class="space-y-2">
+                            <li><i class="fa fa-lightbulb-o text-accent mr-2"></i> 按需备餐，少量多次，避免过量烹饪</li>
+                            <li><i class="fa fa-lightbulb-o text-accent mr-2"></i> 了解家人口味，合理搭配食材</li>
+                            <li><i class="fa fa-lightbulb-o text-accent mr-2"></i> 正确储存粮食，做好分类和保质期管理</li>
+                            <li><i class="fa fa-lightbulb-o text-accent mr-2"></i> 剩菜科学处理，合理利用，杜绝浪费</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 知识问答板块 -->
+        <section id="quiz" class="mb-16 bg-white rounded-lg shadow-lg p-8">
+            <div class="text-center mb-10">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-4">粮食知识问答</h2>
+                <div class="w-20 h-1 bg-accent mx-auto"></div>
+                <p class="mt-4 text-gray-600">测试你的粮食知识，看看你对节约粮食了解多少！</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <div id="quizContainer" class="space-y-6">
+                    <!-- 问题1 -->
+                    <div class="bg-light p-6 rounded-lg">
+                        <h3 class="text-lg font-bold mb-3">1. 我国每年浪费的粮食大约有多少吨？</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center p-2 hover:bg-gray-100 rounded cursor-pointer">
+                                <input type="radio" name="q1" value="A" class="mr-2">
+                                <span>A. 1000万吨</span>
+                            </label>
+                            <label class="flex items-center p-2 hover:bg-gray-100 rounded cursor-pointer">
+                                <input type="radio" name="q1" value="B" class="mr-2">
+                                <span>B. 2000万吨</span>
+                            </label>
+                            <label class="flex items-center p-2 hover:bg-gray-100 rounded cursor-pointer">
+                                <input type="radio" name="q1" value="C" class="mr-2">
+                                <span>C. 3500万吨</span>
+                            </label>
+                            <label class="flex items-center p-2 hover:bg-gray-100 rounded cursor-pointer">
+                                <input type="radio" name="q1" value="D" class="mr-2">
+                                <span>D. 5000万吨</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 问题2 -->
+                    <div class="bg-light p-6 rounded-lg">
+                        <h3 class="text-lg font-bold mb-3">2. 下列哪项不是造成家庭粮食浪费的主要原因？</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center p-2 hover:bg-gray-100 rounded cursor-pointer">
+                                <input type="radio" name="q2" value="A" class="mr-2">
+                                <span>A. 烹饪过量</span>
+                            </label>
+                            <label class="flex items-center p-2 hover:bg-gray-100 rounded cursor-pointer">
+                                <input type="radio" name="q2" value="B" class="mr-2">
+                                <span>B. 口味不合</span>
+                            </label>
+                            <label class="flex items-center p-2 hover:bg-gray-100 rounded cursor-pointer">
+                                <input type="radio" name="q2" value="C" class="mr-2">
+                                <span>C. 粮食价格过低</span>
+                            </label>
+                            <label class="flex items-center p-2 hover:bg-gray-100 rounded cursor-pointer">
+                                <input type="radio" name="q2" value="D" class="mr-2">
+                                <span>D. 存放不当</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 问题3 -->
+                    <div class="bg-light p-6 rounded-lg">
+                        <h3 class="text-lg font-bold mb-3">3. 光盘行动提倡的核心是？</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center p-2 hover:bg-gray-100 rounded cursor-pointer">
+                                <input type="radio" name="q3" value="A" class="mr-2">
+                                <span>A. 只吃光盘子里的食物</span>
+                            </label>
+                            <label class="flex items-center p-2 hover:bg-gray-100 rounded cursor-pointer">
+                                <input type="radio" name="q3" value="B" class="mr-2">
+                                <span>B. 按需点餐，杜绝浪费</span>
+                            </label>
+                            <label class="flex items-center p-2 hover:bg-gray-100 rounded cursor-pointer">
+                                <input type="radio" name="q3" value="C" class="mr-2">
+                                <span>C. 不允许剩下任何食物</span>
+                            </label>
+                            <label class="flex items-center p-2 hover:bg-gray-100 rounded cursor-pointer">
+                                <input type="radio" name="q3" value="D" class="mr-2">
+                                <span>D. 只在家吃饭，不外出就餐</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 问题4 -->
+                    <div class="bg-light p-6 rounded-lg">
+                        <h3 class="text-lg font-bold mb-3">4. 我国人均粮食占有量大约是多少公斤？</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center p-2 hover:bg-gray-100 rounded cursor-pointer">
+                                <input type="radio" name="q4" value="A" class="mr-2">
+                                <span>A. 300公斤</span>
+                            </label>
+                            <label class="flex items-center p-2 hover:bg-gray-100 rounded cursor-pointer">
+                                <input type="radio" name="q4" value="B" class="mr-2">
+                                <span>B. 470公斤</span>
+                            </label>
+                            <label class="flex items-center p-2 hover:bg-gray-100 rounded cursor-pointer">
+                                <input type="radio" name="q4" value="C" class="mr-2">
+                                <span>C. 600公斤</span>
+                            </label>
+                            <label class="flex items-center p-2 hover:bg-gray-100 rounded cursor-pointer">
+                                <input type="radio" name="q4" value="D" class="mr-2">
+                                <span>D. 800公斤</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 问题5 -->
+                    <div class="bg-light p-6 rounded-lg">
+                        <h3 class="text-lg font-bold mb-3">5. 下列哪种做法不属于节约粮食的行为？</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center p-2 hover:bg-gray-100 rounded cursor-pointer">
+                                <input type="radio" name="q5" value="A" class="mr-2">
+                                <span>A. 剩菜打包</span>
+                            </label>
+                            <label class="flex items-center p-2 hover:bg-gray-100 rounded cursor-pointer">
+                                <input type="radio" name="q5" value="B" class="mr-2">
+                                <span>B. 按需点餐</span>
+                            </label>
+                            <label class="flex items-center p-2 hover:bg-gray-100 rounded cursor-pointer">
+                                <input type="radio" name="q5" value="C" class="mr-2">
+                                <span>C. 为了面子多点菜</span>
+                            </label>
+                            <label class="flex items-center p-2 hover:bg-gray-100 rounded cursor-pointer">
+                                <input type="radio" name="q5" value="D" class="mr-2">
+                                <span>D. 合理利用剩菜</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center">
+                    <button id="submitQuiz" class="bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-full transition-all inline-flex items-center">
+                        <i class="fa fa-check mr-2"></i> 提交答案
+                    </button>
+                </div>
+
+                <!-- 答题结果 -->
+                <div id="quizResult" class="mt-8 p-6 bg-light rounded-lg hidden">
+                    <h3 class="text-xl font-bold text-center mb-4" id="resultScore"></h3>
+                    <div id="resultAnswers" class="space-y-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 节约技巧板块 -->
+        <section id="tips" class="mb-16">
+            <div class="text-center mb-10">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-4">节约粮食小技巧</h2>
+                <div class="w-20 h-1 bg-accent mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 技巧1 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-primary/10 flex items-center justify-center">
+                        <i class="fa fa-list-ul text-6xl text-primary"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">按需点餐</h3>
+                        <p class="text-gray-700">根据人数和食量合理点餐，不贪多、不攀比，避免因点餐过多造成浪费。</p>
+                    </div>
+                </div>
+
+                <!-- 技巧2 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-primary/10 flex items-center justify-center">
+                        <i class="fa fa-box text-6xl text-primary"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">剩菜打包</h3>
+                        <p class="text-gray-700">就餐剩余的食物主动打包，文明打包不丢面子，节约粮食才是美德。</p>
+                    </div>
+                </div>
+
+                <!-- 技巧3 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-primary/10 flex items-center justify-center">
+                        <i class="fa fa-calendar-check-o text-6xl text-primary"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">科学备餐</h3>
+                        <p class="text-gray-700">制定家庭备餐计划，按量烹饪，避免因烹饪过量导致的粮食浪费。</p>
+                    </div>
+                </div>
+
+                <!-- 技巧4 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-primary/10 flex items-center justify-center">
+                        <i class="fa fa-refresh text-6xl text-primary"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">剩菜改造</h3>
+                        <p class="text-gray-700">剩菜可以创意改造，如炒饭、煮粥、做馅饼等，变废为宝。</p>
+                    </div>
+                </div>
+
+                <!-- 技巧5 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-primary/10 flex items-center justify-center">
+                        <i class="fa fa-tags text-6xl text-primary"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">合理储存</h3>
+                        <p class="text-gray-700">粮食分类储存，做好标记，先进先出，避免因过期变质造成浪费。</p>
+                    </div>
+                </div>
+
+                <!-- 技巧6 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-primary/10 flex items-center justify-center">
+                        <i class="fa fa-users text-6xl text-primary"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">家庭动员</h3>
+                        <p class="text-gray-700">带动家人一起践行光盘行动，互相监督，共同养成节约习惯。</p>
+                    </div>
+                </div>
+
+                <!-- 技巧7 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-primary/10 flex items-center justify-center">
+                        <i class="fa fa-balance-scale text-6xl text-primary"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">适量取餐</h3>
+                        <p class="text-gray-700">自助餐少量多次取餐，根据自己的食量，不贪多、不浪费。</p>
+                    </div>
+                </div>
+
+                <!-- 技巧8 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-primary/10 flex items-center justify-center">
+                        <i class="fa fa-share-alt text-6xl text-primary"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">宣传推广</h3>
+                        <p class="text-gray-700">向身边人宣传节约粮食理念，带动更多人参与光盘行动。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 光盘相册板块 -->
+        <section id="album" class="mb-16 bg-white rounded-lg shadow-lg p-8">
+            <div class="text-center mb-10">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-4">光盘行动相册</h2>
+                <div class="w-20 h-1 bg-accent mx-auto"></div>
+                <p class="mt-4 text-gray-600">记录我们的光盘瞬间，分享节约粮食的喜悦</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- 相册上传区 -->
+                <div class="bg-light p-6 rounded-lg flex flex-col items-center justify-center h-full">
+                    <label for="photoUpload" class="cursor-pointer text-center">
+                        <div class="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                            <i class="fa fa-camera text-4xl text-primary"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">上传光盘照片</h3>
+                        <p class="text-gray-600 mb-4">记录你的光盘行动瞬间</p>
+                        <input type="file" id="photoUpload" accept="image/*" class="hidden">
+                        <button class="bg-primary hover:bg-primary/90 text-white font-medium py-2 px-6 rounded-lg transition-colors">
+                            <i class="fa fa-upload mr-2"></i> 选择照片
+                        </button>
+                    </label>
+                </div>
+
+                <!-- 相册展示区 -->
+                <div class="md:col-span-2">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4" id="photoGallery">
+                        <!-- 示例照片 -->
+                        <div class="rounded-lg overflow-hidden shadow">
+                            <img src="https://picsum.photos/seed/dish1/300/200" alt="光盘行动照片" class="w-full h-40 object-cover">
+                            <div class="p-2 bg-light">
+                                <p class="text-sm text-gray-700">早餐光盘，开启美好的一天！</p>
+                            </div>
+                        </div>
+                        <div class="rounded-lg overflow-hidden shadow">
+                            <img src="https://picsum.photos/seed/dish2/300/200" alt="光盘行动照片" class="w-full h-40 object-cover">
+                            <div class="p-2 bg-light">
+                                <p class="text-sm text-gray-700">全家一起践行光盘行动</p>
+                            </div>
+                        </div>
+                        <div class="rounded-lg overflow-hidden shadow">
+                            <img src="https://picsum.photos/seed/dish3/300/200" alt="光盘行动照片" class="w-full h-40 object-cover">
+                            <div class="p-2 bg-light">
+                                <p class="text-sm text-gray-700">剩菜改造，美味不浪费</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 照片描述表单 -->
+                    <div class="mt-6 bg-light p-4 rounded-lg">
+                        <h3 class="font-bold mb-3">添加照片描述</h3>
+                        <form id="photoForm" class="space-y-3">
+                            <div>
+                                <label class="block text-sm font-medium mb-1" for="photoDesc">照片说明</label>
+                                <input type="text" id="photoDesc" placeholder="描述这张光盘照片的故事..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1" for="photoDate">日期</label>
+                                <input type="date" id="photoDate" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50">
+                            </div>
+                            <button type="submit" class="bg-accent hover:bg-accent/90 text-white font-medium py-2 px-6 rounded-lg transition-colors">
+                                <i class="fa fa-save mr-2"></i> 保存描述
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-10">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fa fa-cutlery mr-2"></i> 光盘行动
+                    </h3>
+                    <p class="text-gray-300 mb-4">
+                        一粥一饭，当思来处不易；<br>
+                        半丝半缕，恒念物力维艰。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-accent transition-colors">
+                            <i class="fa fa-weixin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-accent transition-colors">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-accent transition-colors">
+                            <i class="fa fa-qq text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">快速导航</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#knowledge" class="text-gray-300 hover:text-accent transition-colors">粮食知识</a></li>
+                        <li><a href="#survey" class="text-gray-300 hover:text-accent transition-colors">数据调研</a></li>
+                        <li><a href="#quiz" class="text-gray-300 hover:text-accent transition-colors">知识问答</a></li>
+                        <li><a href="#tips" class="text-gray-300 hover:text-accent transition-colors">节约技巧</a></li>
+                        <li><a href="#album" class="text-gray-300 hover:text-accent transition-colors">光盘相册</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">二维码</h3>
+                    <div class="bg-white p-2 inline-block rounded">
+                        <img src="https://picsum.photos/seed/qrcode/150/150" alt="网页二维码" class="w-36 h-36">
+                    </div>
+                    <p class="mt-2 text-gray-300 text-sm">扫码访问本网页</p>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center text-gray-400">
+                <p>© 2025 节约粮食 光盘行动 - 寒假实践活动 | 珍惜粮食 拒绝浪费</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 移动端菜单切换
+        document.getElementById('menuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    // 关闭移动端菜单
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+
+        // 初始化浪费数据图表
+        const initWasteChart = () => {
+            const ctx = document.getElementById('wasteChart').getContext('2d');
+            const wasteChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
+                    datasets: [
+                        {
+                            label: '早餐浪费(克)',
+                            data: [50, 30, 45, 20, 60, 80, 40],
+                            backgroundColor: '#2E7D32',
+                        },
+                        {
+                            label: '午餐浪费(克)',
+                            data: [120, 90, 100, 80, 150, 180, 110],
+                            backgroundColor: '#FF8F00',
+                        },
+                        {
+                            label: '晚餐浪费(克)',
+                            data: [180, 150, 160, 130, 200, 220, 170],
+                            backgroundColor: '#8D6E63',
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: '一周家庭粮食浪费情况'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: '浪费量（克）'
+                            }
+                        }
+                    }
+                }
+            });
+        };
+
+        // 知识问答评分
+        const quizAnswers = {
+            q1: 'C',
+            q2: 'C',
+            q3: 'B',
+            q4: 'B',
+            q5: 'C'
+        };
+
+        const quizExplanations = {
+            q1: '我国每年浪费的粮食约3500万吨，这些粮食可以养活2亿人/年。',
+            q2: '粮食价格过低不是造成家庭粮食浪费的主要原因，主要原因包括烹饪过量、口味不合、存放不当等。',
+            q3: '光盘行动的核心是按需点餐，杜绝浪费，而不是机械地要求吃光所有食物。',
+            q4: '我国人均粮食占有量约470公斤，高于国际粮食安全线。',
+            q5: '为了面子多点菜是典型的浪费行为，不符合节约粮食的理念。'
+        };
+
+        document.getElementById('submitQuiz').addEventListener('click', function() {
+            let score = 0;
+            let totalQuestions = Object.keys(quizAnswers).length;
+            let resultHtml = '';
+
+            // 检查每个问题的答案
+            for (const [question, correctAnswer] of Object.entries(quizAnswers)) {
+                const selectedOption = document.querySelector(`input[name="${question}"]:checked`);
+                
+                if (selectedOption) {
+                    const userAnswer = selectedOption.value;
+                    const isCorrect = userAnswer === correctAnswer;
+                    
+                    if (isCorrect) {
+                        score++;
+                    }
+                    
+                    // 构建结果HTML
+                    resultHtml += `
+                        <div class="p-3 rounded-lg ${isCorrect ? 'bg-green-100' : 'bg-red-100'}">
+                            <p class="font-medium">问题 ${question.slice(1)}：${isCorrect ? '正确' : '错误'}</p>
+                            <p class="text-sm">正确答案：${correctAnswer}</p>
+                            <p class="text-sm mt-1">解析：${quizExplanations[question]}</p>
+                        </div>
+                    `;
+                } else {
+                    // 未作答
+                    resultHtml += `
+                        <div class="p-3 rounded-lg bg-gray-100">
+                            <p class="font-medium">问题 ${question.slice(1)}：未作答</p>
+                            <p class="text-sm">正确答案：${correctAnswer}</p>
+                            <p class="text-sm mt-1">解析：${quizExplanations[question]}</p>
+                        </div>
+                    `;
+                }
+            }
+
+            // 显示结果
+            document.getElementById('resultScore').textContent = `你的得分：${score}/${totalQuestions}`;
+            document.getElementById('resultAnswers').innerHTML = resultHtml;
+            document.getElementById('quizResult').classList.remove('hidden');
+            
+            // 滚动到结果区域
+            document.getElementById('quizResult').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // 表单提交处理
+        document.getElementById('wasteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('记录保存成功！你的每一次记录都有助于减少粮食浪费。');
+            this.reset();
+        });
+
+        document.getElementById('photoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('照片描述保存成功！感谢你分享光盘行动的美好瞬间。');
+            this.reset();
+        });
+
+        // 照片上传预览
+        document.getElementById('photoUpload').addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                alert('照片上传功能已触发！在实际部署中，这里会显示照片预览并上传到服务器。');
+            }
+        });
+
+        // 页面加载完成后初始化
+        window.addEventListener('DOMContentLoaded', function() {
+            initWasteChart();
+            
+            // 添加滚动动画
+            const animateOnScroll = () => {
+                const elements = document.querySelectorAll('.card-hover');
+                elements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('opacity-100');
+                        element.classList.remove('opacity-0', 'translate-y-10');
+                    }
+                });
+            };
+            
+            // 初始设置
+            document.querySelectorAll('.card-hover').forEach(el => {
+                el.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-700');
+            });
+            
+            // 监听滚动
+            window.addEventListener('scroll', animateOnScroll);
+            // 初始执行一次
+            animateOnScroll();
+        });
+    </script>
+</body>
+</html>
